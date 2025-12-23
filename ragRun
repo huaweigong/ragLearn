@@ -1,0 +1,15 @@
+from ragLearn.ragInit import RAGPipeline
+import os
+# 初始化
+rag = RAGPipeline()
+rag.initialize()
+
+# 构建知识库
+rag.build_knowledge_base(["./data/doc1.pdf", "./data/doc2.txt"], "faiss_index")
+
+# 或加载已有知识库
+rag.load_knowledge_base("faiss_index")
+
+# 查询
+result = rag.query("你的问题")
+print(result["answer"])
